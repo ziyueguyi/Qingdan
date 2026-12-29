@@ -1,0 +1,28 @@
+docs/发布体验与设备验收.md
+  s_7909b70258899a::t_69e55ba4bfd336 5-7
+docs/0.4.0-发布验收.md
+  s_7909b70258899a::t_69e55ba4bfd336 1-24
+README.md
+  s_7909b70258899a::t_69e55ba4bfd336 4,19
+docs/android-recovery-4480cbf.json
+  s_7909b70258899a::t_9f7d66ebc8051f 1-21
+docs/后续优化目标与执行计划.md
+  s_7909b70258899a::t_69e55ba4bfd336 13,43
+  s_7909b70258899a::t_638238a8d692ca 44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c07da5b2ccefac1ded49dfe6e54440403d725381",
+  "prompts": {},
+  "sessions": {
+    "s_7909b70258899a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c827-866e-73e0-974a-7e5fc285e67f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "sxzhang1 <sxzhang1@leqee.com>"
+    }
+  }
+}
