@@ -1,0 +1,22 @@
+android/app/src/androidTest/java/com/ziyueguyi/qingdan/AndroidDeviceRecoveryTest.java
+  s_7909b70258899a::t_f85a29303da3df 143-155
+docs/发布体验与设备验收.md
+  s_7909b70258899a::t_f85a29303da3df 6
+  s_7909b70258899a::t_dff622126cbfe7 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4480cbfda89d22385e3f70affb7e07e76a98ba37",
+  "prompts": {},
+  "sessions": {
+    "s_7909b70258899a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c827-866e-73e0-974a-7e5fc285e67f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "sxzhang1 <sxzhang1@leqee.com>"
+    }
+  }
+}
