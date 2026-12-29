@@ -36,6 +36,11 @@ adb get-state >/dev/null
 adb shell rm -rf "$DEVICE_REPORT"
 
 WORKDIR=$(mktemp -d)
+ORIGINAL_LOCK_DISABLED=$(adb shell locksettings get-disabled | tr -d '\r')
+[[ $ORIGINAL_LOCK_DISABLED == true || $ORIGINAL_LOCK_DISABLED == false ]] || {
+  echo "Unknown emulator lock-screen setting: $ORIGINAL_LOCK_DISABLED" >&2
+  exit 1
+}
 cleanup() {
   status=$?
   set +e
@@ -43,6 +48,7 @@ cleanup() {
   adb shell cmd power set-mode 0 >/dev/null 2>&1
   adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
   adb shell wm dismiss-keyguard >/dev/null 2>&1
+  adb shell locksettings set-disabled "$ORIGINAL_LOCK_DISABLED" >/dev/null 2>&1
   adb shell dumpsys battery reset >/dev/null 2>&1
   adb pull "$DEVICE_REPORT/." "$RECOVERY_REPORT/" >/dev/null 2>&1
   rm -rf "$WORKDIR"
@@ -238,6 +244,7 @@ assert alert["alert_worker_succeeded"] is True and alert["notification_active"] 
 assert alert["restored_power_save"] == alert["original_power_save"]
 assert alert["restored_interactive"] == alert["original_interactive"]
 assert alert["restored_keyguard"] is False
+assert alert["restored_lock_disabled"] == alert["original_lock_disabled"]
 assert baseline["boot_id"] != reboot["boot_id"]
 scheduled = json.loads((root / "jobscheduler-verified.json").read_text(encoding="utf-8"))
 assert scheduled["status"] == "passed"

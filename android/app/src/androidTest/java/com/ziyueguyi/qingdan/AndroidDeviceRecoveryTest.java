@@ -108,6 +108,11 @@ public class AndroidDeviceRecoveryTest {
         boolean originalInteractive = power.isInteractive();
         assertTrue("CI emulator must start with the screen on", originalInteractive);
         assertFalse("CI emulator must start unlocked", keyguard.isKeyguardLocked());
+        assertFalse("Recovery fixture must not change a secure lock screen", keyguard.isKeyguardSecure());
+        String originalLockDisabled = shell("locksettings get-disabled").trim();
+        assertTrue("Unknown emulator lock-screen setting: " + originalLockDisabled,
+            "true".equals(originalLockDisabled) || "false".equals(originalLockDisabled));
+        evidence.put("original_lock_disabled", originalLockDisabled);
         grantNotifications();
         String taskId = null;
         UUID workId = null;
@@ -137,6 +142,10 @@ public class AndroidDeviceRecoveryTest {
             shell("dumpsys battery set level 50");
             shell("cmd power set-mode 1");
             await("power saver was not enabled", () -> power.isPowerSaveMode(), 30);
+            // Fresh AVDs can use None instead of Swipe. A sleeping screen alone
+            // cannot verify a notification behind the keyguard in that state.
+            shell("locksettings set-disabled false");
+            assertEquals("false", shell("locksettings get-disabled").trim());
             shell("input keyevent KEYCODE_SLEEP");
             await("screen did not turn off", () -> !power.isInteractive(), 30);
             await("keyguard did not lock", keyguard::isKeyguardLocked, 30);
@@ -165,6 +174,13 @@ public class AndroidDeviceRecoveryTest {
             evidence.put("locked_screenshot", "locked-alert.png");
             passed = true;
         } finally {
+            if (!passed) {
+                evidence.put("failure_power_save", power.isPowerSaveMode())
+                    .put("failure_interactive", power.isInteractive())
+                    .put("failure_keyguard", keyguard.isKeyguardLocked());
+                writeText("failed-lock-state.txt", shell("dumpsys power") + "\n--- window policy ---\n"
+                    + shell("dumpsys window policy"));
+            }
             // Restoration is unconditional, including worker, notification, or screenshot failures.
             shell("cmd power set-mode " + (originalSaver ? "1" : "0"));
             if (originalInteractive) {
@@ -177,6 +193,10 @@ public class AndroidDeviceRecoveryTest {
             await("power saver state was not restored", () -> power.isPowerSaveMode() == originalSaver, 30);
             await("screen state was not restored", () -> power.isInteractive() == originalInteractive, 30);
             if (originalInteractive) await("keyguard was not restored", () -> !keyguard.isKeyguardLocked(), 30);
+            shell("locksettings set-disabled " + originalLockDisabled);
+            String restoredLockDisabled = shell("locksettings get-disabled").trim();
+            assertEquals("Lock-screen setting was not restored", originalLockDisabled, restoredLockDisabled);
+            evidence.put("restored_lock_disabled", restoredLockDisabled);
             shell("dumpsys battery reset");
             evidence.put("restored_power_save", power.isPowerSaveMode())
                 .put("restored_interactive", power.isInteractive())
