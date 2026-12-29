@@ -1,0 +1,23 @@
+scripts/verify_android_recovery.sh
+  s_7909b70258899a::t_773a294b7aaf07 39-43,51,247
+docs/发布体验与设备验收.md
+  s_7909b70258899a::t_c930cea031f1b1 3-8
+android/app/src/androidTest/java/com/ziyueguyi/qingdan/AndroidDeviceRecoveryTest.java
+  s_7909b70258899a::t_773a294b7aaf07 111-115,145-148,177-183,196-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "044b3fcc8baddd9f7903a41ae66d8f1b23f57188",
+  "prompts": {},
+  "sessions": {
+    "s_7909b70258899a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c827-866e-73e0-974a-7e5fc285e67f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "sxzhang1 <sxzhang1@leqee.com>"
+    }
+  }
+}
