@@ -1,0 +1,31 @@
+docs/发布体验与设备验收.md
+  s_7909b70258899a::t_ef7d440e83325e 11,15
+  s_7909b70258899a::t_c54fc0785257a5 32,42
+  s_7909b70258899a::t_1a6cb75b2ba60f 5-10,12
+docs/releases/0.4.0.md
+  s_7909b70258899a::t_1a6cb75b2ba60f 17,36-37
+docs/android-recovery-044b3fc.json
+  s_7909b70258899a::t_e1fa8083316a50 1-21
+docs/后续优化目标与执行计划.md
+  s_7909b70258899a::t_ef7d440e83325e 13,43
+  s_7909b70258899a::t_1a6cb75b2ba60f 25-26
+  s_7909b70258899a::t_425fb511afef0c 44
+README.md
+  s_7909b70258899a::t_147b6470738598 296,308,310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07f2edd696971864f4515999e5efc14de89d74c3",
+  "prompts": {},
+  "sessions": {
+    "s_7909b70258899a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c827-866e-73e0-974a-7e5fc285e67f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "sxzhang1 <sxzhang1@leqee.com>"
+    }
+  }
+}
