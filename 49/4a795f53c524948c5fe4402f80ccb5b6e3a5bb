@@ -1,0 +1,25 @@
+docs/0.4.0-发布验收.md
+  s_7909b70258899a::t_b8c0bf9b335e15 22,24
+docs/后续优化目标与执行计划.md
+  s_7909b70258899a::t_b8c0bf9b335e15 3-5,27-28,45
+docs/发布体验与设备验收.md
+  s_7909b70258899a::t_b8c0bf9b335e15 5-6,50,52
+docs/Android-真机验收.md
+  s_7909b70258899a::t_b8c0bf9b335e15 3,23,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "494a795f53c524948c5fe4402f80ccb5b6e3a5bb",
+  "prompts": {},
+  "sessions": {
+    "s_7909b70258899a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c827-866e-73e0-974a-7e5fc285e67f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "sxzhang1 <sxzhang1@leqee.com>"
+    }
+  }
+}
