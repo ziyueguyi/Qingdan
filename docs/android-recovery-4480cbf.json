@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scope": "Android 17 x86_64 emulatorDebug with one CI debug signing identity",
+  "baseline_tag": "v0.3.1",
+  "baseline_commit": "14d640348711fb1898aa08f4f10a1f80de652f81",
+  "current_version": "0.4.0",
+  "task_id": "01MAZSJ6XZASK6BCN918TVANT2",
+  "sqlite_survived_overwrite": true,
+  "sqlite_survived_reboot": true,
+  "locked_power_saver_alert": true,
+  "periodic_work_after_reboot": [
+    "qingdan-alerts",
+    "qingdan-sync"
+  ],
+  "periodic_systemjobservice_jobs_present_before_post_reboot_instrumentation": true,
+  "baseline_workers_unscheduled_after_v031_first_run": 1,
+  "re_registered_on_first_open_after_upgrade": true,
+  "reboot_identity_before": "/proc/sys/kernel/random/boot_id=45c18799-8d01-45fa-a3ff-638bc07152aa",
+  "reboot_identity_after": "/proc/sys/kernel/random/boot_id=fe2ff615-2c38-4a4f-9ee8-b059f7e33a5d",
+  "physical_device_or_arm64_signature_upgrade_verified": false
+}
