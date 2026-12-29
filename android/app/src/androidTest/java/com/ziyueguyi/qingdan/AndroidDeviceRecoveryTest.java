@@ -140,7 +140,19 @@ public class AndroidDeviceRecoveryTest {
             // battery for this stage only; the finally block and the script's trap restore it.
             shell("dumpsys battery unplug");
             shell("dumpsys battery set level 50");
-            shell("cmd power set-mode 1");
+            // BatteryService broadcasts asynchronously. Wait for the saver state
+            // machine to observe unplugging before its one manual enable request.
+            await("battery saver did not observe the discharging fixture", () -> {
+                String dump = shell("dumpsys power");
+                int start = dump.indexOf("Battery saver state machine:");
+                if (start < 0) return false;
+                String saver = dump.substring(start);
+                return saver.contains("mBootCompleted=true") && saver.contains("mSettingsLoaded=true")
+                    && saver.contains("mBatteryStatusSet=true") && saver.contains("mIsPowered=false")
+                    && saver.contains("mBatteryLevel=50");
+            }, 30);
+            writeText("before-power-saver.txt", shell("dumpsys power"));
+            writeText("enable-power-saver.txt", shell("cmd power set-mode 1"));
             await("power saver was not enabled", () -> power.isPowerSaveMode(), 30);
             // Fresh AVDs can use None instead of Swipe. A sleeping screen alone
             // cannot verify a notification behind the keyguard in that state.
